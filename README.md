@@ -1,59 +1,81 @@
-# MyApp
+# Chart Builder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+Chart Builder is an Angular + Chart.js application for creating, previewing, saving, and managing charts from a clean dashboard UI.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Dashboard with saved chart cards
+- Chart builder with dynamic labels and datasets
+- Live chart preview
+- Local persistence with `localStorage`
+- Quick color choices and manual color input
+- Export chart data as JSON
+- Export chart preview as PNG
+- Responsive Material UI layout
 
-```bash
-ng serve
-```
+## Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 21
+- Angular Material
+- Chart.js
+- ng2-charts
+- RxJS
+- TypeScript strict mode
 
-## Code scaffolding
+## Development
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Install dependencies:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Start the dev server:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Open:
 
-For end-to-end (e2e) testing, run:
+```text
+http://localhost:4200/
+```
+
+## Build
+
+Production build:
 
 ```bash
-ng e2e
+npm run build:prod
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Standard build:
 
-## Additional Resources
+```bash
+npm run build
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Tests
+
+Run unit tests:
+
+```bash
+npm test
+```
+
+## Project Structure
+
+```text
+src/app/core
+src/app/features/dashboard
+src/app/features/chart-builder
+src/app/shared/components
+src/app/shared/utils
+```
+
+## Notes
+
+- Charts are stored locally in the browser.
+- No backend server is required.
+- The app is designed to work fully on the Angular client side.
