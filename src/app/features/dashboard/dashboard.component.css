@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+.dashboard-page {
+  padding: 1.2rem;
+}
+
+.page-header {
+  margin-bottom: 1.2rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.2rem;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.loading-state,
+.empty-state {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+}
+
+.empty-state mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  color: #1d4e89;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.1rem;
+}
+
+.chart-card {
+  display: grid;
+  gap: 0.3rem;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--soft-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px -24px rgba(18, 44, 78, 0.7);
+}
+
+.preview-wrap {
+  padding: 1rem;
+}
+
+.create-fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-fab {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}

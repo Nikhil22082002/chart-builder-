@@ -1,0 +1,179 @@
+<section class="builder-page">
+  <header class="page-header">
+    <div>
+      <h1>{{ mode() === 'edit' ? 'Edit Chart' : 'Create Chart' }}</h1>
+      <p>Configure chart details and preview updates in real time.</p>
+    </div>
+    <a mat-stroked-button routerLink="/">
+      Back to Dashboard
+    </a>
+  </header>
+
+  @if (loading$ | async) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <div class="content-grid">
+    <mat-card appearance="outlined" class="form-panel">
+      <mat-card-header>
+        <mat-card-title>Chart Settings</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" class="chart-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Chart title</mat-label>
+            <input matInput formControlName="title" maxlength="100" />
+            <mat-hint align="end">{{ form.controls.title.value.length }}/100</mat-hint>
+            @if (form.controls.title.invalid && form.controls.title.touched) {
+              <mat-error>Title is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Chart type</mat-label>
+            <mat-select formControlName="type">
+              @for (type of supportedTypes; track type) {
+                <mat-option [value]="type">{{ type }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <div class="section-header">
+            <h2>Labels</h2>
+            <button
+              mat-stroked-button
+              type="button"
+              matTooltip="Add one more label"
+              (click)="addLabel()">
+              Add Label
+            </button>
+          </div>
+
+          <div class="labels-grid" formArrayName="labels">
+            @for (labelCtrl of labels.controls; track trackByIndex($index)) {
+              <div class="label-row">
+                <mat-form-field appearance="outline" class="stretch">
+                  <mat-label>Label {{ $index + 1 }}</mat-label>
+                  <input matInput [formControl]="labelCtrl" />
+                </mat-form-field>
+
+                <button
+                  mat-stroked-button
+                  type="button"
+                  matTooltip="Remove label"
+                  [disabled]="labels.length === 1"
+                  (click)="removeLabel($index)">
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="section-header">
+            <h2>Datasets</h2>
+            <div class="dataset-actions">
+              <button
+                mat-stroked-button
+                type="button"
+                matTooltip="Auto-assign distinct colors"
+                (click)="applyAutoPalette()">
+                Auto Colors
+              </button>
+              <button
+                mat-flat-button
+                color="primary"
+                type="button"
+                matTooltip="Add a new dataset"
+                (click)="addDataset()">
+                Add Dataset
+              </button>
+            </div>
+          </div>
+
+          <div formArrayName="datasets" class="dataset-list">
+            @for (dataset of datasets.controls; track trackByIndex($index); let datasetIndex = $index) {
+              <section [formGroupName]="$index" class="dataset-card">
+                <div class="dataset-head">
+                  <h3>Dataset {{ $index + 1 }}</h3>
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    color="warn"
+                    matTooltip="Remove dataset"
+                    [disabled]="datasets.length === 1"
+                    (click)="removeDataset($index)">
+                    Remove
+                  </button>
+                </div>
+
+                <div class="dataset-config-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Dataset label</mat-label>
+                    <input matInput formControlName="label" />
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Background color (CSS)</mat-label>
+                    <input matInput formControlName="backgroundColor" />
+                    <mat-hint>Type any CSS color or pick from quick choices.</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="quick-colors">
+                  <span>Quick colors:</span>
+                  @for (colorCode of colorChoices; track colorCode) {
+                    <button
+                      type="button"
+                      class="color-choice"
+                      [style.backgroundColor]="colorCode"
+                      [attr.aria-label]="'Use color ' + colorCode"
+                      [matTooltip]="colorCode"
+                      (click)="setDatasetColor(datasetIndex, colorCode)">
+                    </button>
+                  }
+                </div>
+
+                <div class="data-grid" formArrayName="data">
+                  @for (dataCtrl of dataset.controls.data.controls; track trackByIndex($index)) {
+                    <mat-form-field appearance="outline">
+                      <mat-label>{{ labels.controls[$index].value || ('Point ' + ($index + 1)) }}</mat-label>
+                      <input matInput type="number" [formControl]="dataCtrl" />
+                    </mat-form-field>
+                  }
+                </div>
+              </section>
+            }
+          </div>
+
+          @if (form.hasError('lengthMismatch')) {
+            <p class="error-text">Each dataset must contain the same number of values as labels.</p>
+          }
+        </form>
+      </mat-card-content>
+
+      <mat-card-actions align="end" class="panel-actions">
+        <button mat-stroked-button type="button" [disabled]="!canExport()" (click)="exportJson()">
+          Export JSON
+        </button>
+        <button mat-stroked-button type="button" [disabled]="!canExport()" (click)="exportPng()">
+          Export PNG
+        </button>
+        <button mat-flat-button color="primary" type="button" (click)="save()">
+          {{ mode() === 'edit' ? 'Update Chart' : 'Save Chart' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="preview-panel">
+      <mat-card-header>
+        <mat-card-title>Live Preview</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <app-chart-renderer [chart]="previewSignal()"></app-chart-renderer>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>

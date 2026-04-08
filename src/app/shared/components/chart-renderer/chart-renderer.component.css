@@ -1,0 +1,9 @@
+.chart-shell {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+}
+
+.chart-shell.compact {
+  min-height: 180px;
+}

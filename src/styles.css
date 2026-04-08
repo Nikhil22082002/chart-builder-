@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --surface: #ffffff;
+  --surface-border: #d7e0eb;
+  --text-muted: #5f6b7a;
+  --soft-shadow: 0 14px 28px -24px rgba(18, 44, 78, 0.6);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #202124;
+  background: #f5f8fc;
+}

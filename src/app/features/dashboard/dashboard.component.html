@@ -1,0 +1,66 @@
+<section class="dashboard-page">
+  <header class="page-header">
+    <h1>Chart Dashboard</h1>
+    <p>Manage and preview your saved charts.</p>
+  </header>
+
+  @if (loading$ | async) {
+    <div class="loading-state" aria-live="polite">
+      <mat-spinner diameter="44"></mat-spinner>
+      <span>Loading charts...</span>
+    </div>
+  } @else {
+    @if ((charts$ | async); as charts) {
+      @if (charts.length === 0) {
+        <section class="empty-state" aria-live="polite">
+          <h2>No charts yet</h2>
+          <p>Create your first chart to start building a dashboard.</p>
+          <a mat-flat-button color="primary" routerLink="/charts/new">Create Chart</a>
+        </section>
+      } @else {
+        <section class="cards-grid">
+          @for (chart of charts; track chart.id) {
+            <mat-card class="chart-card" appearance="outlined">
+              <div class="preview-wrap">
+                <app-chart-renderer [chart]="chart" [compact]="true"></app-chart-renderer>
+              </div>
+
+              <mat-card-header>
+                <mat-card-title>{{ chart.title }}</mat-card-title>
+                <mat-card-subtitle>
+                  Updated {{ chart.updatedAt | date: 'medium' }}
+                </mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-actions align="end">
+                <button
+                  mat-stroked-button
+                  color="primary"
+                  matTooltip="Edit chart configuration"
+                  (click)="onEdit(chart.id)">
+                  Edit
+                </button>
+                <button
+                  mat-stroked-button
+                  color="warn"
+                  matTooltip="Delete this chart"
+                  (click)="onDelete(chart.id)">
+                  Delete
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </section>
+      }
+    }
+  }
+
+  <a
+    mat-fab
+    class="create-fab"
+    color="primary"
+    routerLink="/charts/new"
+    matTooltip="Create chart">
+    Create
+  </a>
+</section>
